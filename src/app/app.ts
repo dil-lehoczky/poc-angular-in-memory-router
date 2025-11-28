@@ -1,16 +1,17 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink],
   template: `
-    <h1>Welcome to {{ title() }}!</h1>
+    <nav style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+      <a routerLink="/">a</a>
+      <a routerLink="/b">b</a>
+    </nav>
 
     <router-outlet />
   `,
   styles: [],
 })
-export class App {
-  protected readonly title = signal('poc-angular-in-memory-router');
-}
+export class App {}
