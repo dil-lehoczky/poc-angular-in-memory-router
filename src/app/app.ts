@@ -1,5 +1,5 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterOutlet, RouterLink, Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -14,4 +14,10 @@ import { RouterOutlet, RouterLink } from '@angular/router';
   `,
   styles: [],
 })
-export class App {}
+export class App {
+  readonly #router = inject(Router);
+
+  constructor() {
+    this.#router.initialNavigation();
+  }
+}

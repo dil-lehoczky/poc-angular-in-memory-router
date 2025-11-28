@@ -4,7 +4,7 @@ import { BPage } from './pages/b.page';
 import { NotFoundPage } from './pages/not-found.page';
 
 export const routes: Routes = [
-  { path: '', component: APage, pathMatch: 'full' },
-  { path: 'b', component: BPage },
+  { path: '', component: APage, pathMatch: 'full', data: { reuse: true } },
+  { path: 'b', component: BPage, data: { reuse: true } },
   { path: '**', component: NotFoundPage },
 ];
